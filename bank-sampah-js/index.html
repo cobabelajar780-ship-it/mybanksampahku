@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Bank Sampah</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="loginScreen" class="login-screen">
+  <form id="loginForm" class="login-card">
+    <div class="login-brand">♻️ Bank Sampah</div>
+    <p class="muted">Masuk dengan username dan password akun Anda.</p>
+    <div id="loginNotice" class="login-notice hidden" role="status"></div>
+    <label>Username
+      <input id="username" name="username" autocomplete="username" required autofocus>
+    </label>
+    <label>Password
+      <span class="password-field">
+        <input id="password" name="password" type="password" autocomplete="current-password" required>
+        <button id="togglePassword" class="password-toggle" type="button" aria-label="Tampilkan password" title="Tampilkan password">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7Z"></path>
+            <circle cx="12" cy="12" r="3"></circle>
+            <path class="eye-slash" d="m4 4 16 16"></path>
+          </svg>
+        </button>
+      </span>
+    </label>
+    <div id="loginError" class="login-error hidden"></div>
+    <button class="btn login-btn" type="submit">Masuk</button>
+    <button id="showRegister" class="link-btn" type="button">Daftar sebagai nasabah baru</button>
+  </form>
+
+  <form id="setupForm" class="login-card hidden">
+    <div class="login-brand">♻️ Bank Sampah</div>
+    <h1>Buat Akun Admin</h1>
+    <p class="muted">Buat kredensial admin untuk mulai menggunakan aplikasi.</p>
+    <div id="setupError" class="login-error hidden" role="alert"></div>
+    <label>Username
+      <input name="username" minlength="3" maxlength="32" pattern="[A-Za-z0-9._-]+" autocomplete="username" required>
+    </label>
+    <label>Password (minimal 12 karakter)
+      <span class="password-field">
+        <input id="setupPassword" name="password" type="password" minlength="12" maxlength="128" autocomplete="new-password" required>
+        <button id="toggleSetupPassword" class="password-toggle" type="button" aria-label="Tampilkan password" aria-controls="setupPassword" title="Tampilkan password">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7Z"></path>
+            <circle cx="12" cy="12" r="3"></circle>
+            <path class="eye-slash" d="m4 4 16 16"></path>
+          </svg>
+        </button>
+      </span>
+    </label>
+    <label>Ulangi password
+      <span class="password-field">
+        <input id="setupPasswordConfirm" name="confirmPassword" type="password" minlength="12" maxlength="128" autocomplete="new-password" required>
+        <button id="toggleSetupPasswordConfirm" class="password-toggle" type="button" aria-label="Tampilkan password" aria-controls="setupPasswordConfirm" title="Tampilkan password">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7Z"></path>
+            <circle cx="12" cy="12" r="3"></circle>
+            <path class="eye-slash" d="m4 4 16 16"></path>
+          </svg>
+        </button>
+      </span>
+    </label>
+    <button class="btn login-btn" type="submit">Buat Akun Admin</button>
+  </form>
+
+  <form id="registerForm" class="login-card hidden">
+    <div class="login-brand">♻️ Bank Sampah</div>
+    <h1>Daftar Nasabah</h1>
+    <p class="muted">Buat akun untuk masuk dan melihat saldo serta transaksi Anda.</p>
+    <div id="registerError" class="login-error hidden" role="alert"></div>
+    <div id="registerNotice" class="login-notice hidden" role="status"></div>
+    <label>Nama lengkap
+      <input name="nama" maxlength="120" autocomplete="name" required>
+    </label>
+    <label>Alamat
+      <input name="alamat" maxlength="300" autocomplete="street-address" placeholder="Alamat tempat tinggal">
+    </label>
+    <label>Nomor telepon
+      <input name="telepon" maxlength="40" type="tel" autocomplete="tel" required>
+    </label>
+    <label>Username
+      <input name="username" minlength="3" maxlength="32" pattern="[A-Za-z0-9._-]+" autocomplete="username" required>
+    </label>
+    <label>Password (minimal 8 karakter)
+      <span class="password-field">
+        <input id="registerPassword" name="password" type="password" minlength="8" maxlength="128" autocomplete="new-password" required>
+        <button id="toggleRegisterPassword" class="password-toggle" type="button" aria-label="Tampilkan password" aria-controls="registerPassword" title="Tampilkan password">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7Z"></path>
+            <circle cx="12" cy="12" r="3"></circle>
+            <path class="eye-slash" d="m4 4 16 16"></path>
+          </svg>
+        </button>
+      </span>
+    </label>
+    <label>Ulangi password
+      <span class="password-field">
+        <input id="registerPasswordConfirm" name="confirmPassword" type="password" minlength="8" maxlength="128" autocomplete="new-password" required>
+        <button id="toggleRegisterPasswordConfirm" class="password-toggle" type="button" aria-label="Tampilkan password" aria-controls="registerPasswordConfirm" title="Tampilkan password">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7Z"></path>
+            <circle cx="12" cy="12" r="3"></circle>
+            <path class="eye-slash" d="m4 4 16 16"></path>
+          </svg>
+        </button>
+      </span>
+    </label>
+    <button class="btn login-btn" type="submit">Buat Akun Nasabah</button>
+    <button id="backToLogin" class="link-btn" type="button">Kembali ke login</button>
+  </form>
+</div>
+
+<div id="customerShell" class="hidden">
+  <header class="nav">
+    <div class="brand">♻️ Bank Sampah</div>
+    <nav>
+      <span id="customerUsername"></span>
+      <button id="customerLogoutBtn" type="button" class="logout">Keluar</button>
+    </nav>
+  </header>
+  <main class="wrap">
+    <h1>Akun Nasabah</h1>
+    <div class="stats">
+      <div class="card"><span>Nama</span><b id="customerName"></b></div>
+      <div class="card"><span>Saldo Anda</span><b id="customerBalance"></b></div>
+    </div>
+    <div class="card">
+      <h2>Profil</h2>
+      <p id="customerAddress" class="muted"></p>
+      <p id="customerPhone" class="muted"></p>
+    </div>
+    <div class="card">
+      <h2>Transaksi Anda</h2>
+      <div class="ts" id="customerTransactions"></div>
+    </div>
+  </main>
+</div>
+
+<div id="appShell" class="hidden">
+<header class="nav">
+  <div class="brand">♻️ Bank Sampah</div>
+  <nav id="nav">
+    <button data-t="dash" class="on">Dashboard</button>
+    <button data-t="nas">Nasabah</button>
+    <button data-t="jns">Jenis Sampah</button>
+    <button data-t="trx">Transaksi</button>
+    <button data-t="rekap">Rekap Bulanan</button>
+    <button id="logoutBtn" type="button" class="logout">Keluar</button>
+  </nav>
+</header>
+<main class="wrap">
+  <div id="msg"></div>
+
+  <section id="dash" class="sec on">
+    <h1>Dashboard</h1>
+    <div class="stats">
+      <div class="card"><span>Jumlah Nasabah</span><b id="s1"></b></div>
+      <div class="card"><span>Total Saldo Nasabah</span><b id="s2"></b></div>
+      <div class="card"><span>Total Sampah Disetor</span><b id="s3"></b></div>
+    </div>
+    <div class="card"><h2>Transaksi Terbaru</h2><div class="ts" id="recent"></div></div>
+  </section>
+
+  <section id="nas" class="sec">
+    <div class="card">
+      <input id="cari" type="search" placeholder="Cari nasabah..." style="margin-bottom:.75rem">
+      <div class="ts" id="tNas"></div>
+    </div>
+  </section>
+
+  <section id="jns" class="sec">
+    <h1>Jenis Sampah</h1>
+    <div class="card"><h2>Tambah Jenis Sampah</h2>
+      <form id="fJns" class="grid">
+        <input name="nama" placeholder="Nama (mis. Plastik PET)" required>
+        <input name="harga" type="number" min="0" placeholder="Harga per kg (Rp)" required>
+        <button class="btn">Simpan</button>
+      </form>
+    </div>
+    <div class="card"><div class="ts" id="tJns"></div></div>
+  </section>
+
+  <section id="trx" class="sec">
+    <h1>Transaksi</h1>
+    <div class="card"><h2>Catat Transaksi</h2>
+      <form id="fTrx" class="grid">
+        <select name="nas" id="selNas" required></select>
+        <select name="tipe" id="tipe">
+          <option value="setor">Setor Sampah</option>
+          <option value="tarik">Tarik Saldo</option>
+        </select>
+        <select name="jns" id="selJns"></select>
+        <input name="berat" id="berat" type="number" step="0.01" min="0" placeholder="Berat (kg)">
+        <div class="est" id="estBox">Estimasi: <b id="est">Rp 0</b></div>
+        <input name="jumlah" id="jumlah" type="number" min="1" placeholder="Jumlah penarikan (Rp)">
+        <button class="btn">Simpan</button>
+      </form>
+    </div>
+    <div class="card"><h2>50 Transaksi Terakhir</h2><div class="ts" id="tTrx"></div></div>
+  </section>
+
+  <section id="rekap" class="sec">
+    <h1>Rekap Bulanan</h1>
+    <div class="card">
+      <label for="rekapBulan">Pilih bulan</label>
+      <input id="rekapBulan" type="month" required>
+    </div>
+    <div class="stats">
+      <div class="card"><span>Jumlah Transaksi</span><b id="rekapJumlah"></b></div>
+      <div class="card"><span>Total Sampah Disetor</span><b id="rekapBerat"></b></div>
+      <div class="card"><span>Nilai Setoran</span><b id="rekapSetoran"></b></div>
+      <div class="card"><span>Total Penarikan</span><b id="rekapPenarikan"></b></div>
+      <div class="card"><span>Selisih Setoran - Penarikan</span><b id="rekapSelisih"></b></div>
+    </div>
+    <div class="card">
+      <h2>Detail Transaksi</h2>
+      <div class="ts" id="rekapTransaksi"></div>
+    </div>
+  </section>
+</main>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>

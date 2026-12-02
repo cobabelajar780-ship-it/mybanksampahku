@@ -1,0 +1,14 @@
+{
+  "name": "bank-sampah",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "dependencies": {
+    "better-sqlite3": "^13.2.0"
+  }
+}
